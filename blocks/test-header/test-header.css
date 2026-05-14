@@ -1,0 +1,162 @@
+/* =========================
+   TEST HEADER BLOCK
+   Scoped styles for /home-test POC header.
+   All selectors are prefixed with .test-header to avoid global leakage.
+========================= */
+
+.test-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding: 0;
+}
+
+.test-site-header {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.test-header-container {
+  width: min(1400px, 92%);
+  margin: 0 auto;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.test-header-logo img {
+  width: 90px;
+  filter: brightness(100);
+}
+
+/* Navigation */
+.test-header-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.test-header-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+.test-header-nav a:hover {
+  color: #5da9ff;
+}
+
+/* Header Actions */
+.test-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Search */
+.test-search-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.test-search-wrapper:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.test-search-input {
+  width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  transition: width 0.4s ease, padding 0.4s ease;
+}
+
+.test-search-wrapper.active .test-search-input {
+  width: 220px;
+  padding: 12px;
+}
+
+.test-search-btn,
+.test-avatar-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.test-search-btn:hover,
+.test-avatar-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Account Dropdown */
+.test-account-dropdown {
+  position: relative;
+}
+
+.test-account-menu {
+  position: absolute;
+  right: 0;
+  top: 60px;
+  width: 180px;
+  background: #111827;
+  border-radius: 12px;
+  padding: 12px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.test-account-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.test-account-menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.test-account-dropdown.active .test-account-menu {
+  display: flex;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+  .test-header-nav {
+    display: none;
+  }
+
+  .test-header-container {
+    height: 64px;
+  }
+
+  .test-search-wrapper.active .test-search-input {
+    width: 160px;
+  }
+}

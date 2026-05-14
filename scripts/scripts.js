@@ -1,6 +1,9 @@
 import {
   loadHeader,
   loadFooter,
+  buildBlock,
+  decorateBlock,
+  loadBlock,
   decorateButtons,
   decorateIcons,
   decorateSections,
@@ -164,8 +167,28 @@ async function loadLazy(doc) {
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
 
-  loadHeader(doc.querySelector('header'));
-  loadFooter(doc.querySelector('footer'));
+  // Conditional header/footer: use test-header/test-footer on /home-test page
+  const isHomeTest = window.location.pathname.includes('/home-test');
+
+  if (isHomeTest) {
+    // Load custom test-header block via standard EDS lifecycle
+    const headerEl = doc.querySelector('header');
+    const headerBlock = buildBlock('test-header', '');
+    headerEl.append(headerBlock);
+    decorateBlock(headerBlock);
+    loadBlock(headerBlock);
+
+    // Load custom test-footer block via standard EDS lifecycle
+    const footerEl = doc.querySelector('footer');
+    const footerBlock = buildBlock('test-footer', '');
+    footerEl.append(footerBlock);
+    decorateBlock(footerBlock);
+    loadBlock(footerBlock);
+  } else {
+    // Default: use existing header/footer blocks
+    loadHeader(doc.querySelector('header'));
+    loadFooter(doc.querySelector('footer'));
+  }
 
   loadCommerceLazy();
 

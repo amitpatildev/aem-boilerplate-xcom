@@ -1,0 +1,114 @@
+/* =========================
+   IMAGE GRID BLOCK
+   Scoped styles for /home-test POC image grid.
+========================= */
+
+.image-grid {
+  padding: 0;
+  background: #07111f;
+  color: #ffffff;
+}
+
+.ig-section {
+  padding: 100px 0;
+}
+
+.ig-container {
+  width: min(1400px, 92%);
+  margin: 0 auto;
+}
+
+/* Section Heading */
+.ig-section-heading {
+  margin-bottom: 48px;
+}
+
+.ig-section-heading h2 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.ig-section-heading p {
+  color: #c4d3e8;
+  font-size: 16px;
+}
+
+/* Grid Layout */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Grid Items */
+.ig-grid-item {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 280px;
+  display: block;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.ig-grid-item.ig-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ig-grid-item.ig-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.ig-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.ig-grid-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Overlay Text */
+.ig-overlay-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+  pointer-events: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+  .ig-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-grid-item.ig-large {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .ig-section {
+    padding: 64px 0;
+  }
+
+  .ig-section-heading h2 {
+    font-size: 32px;
+  }
+}

@@ -23,7 +23,11 @@
       "columns",
       "fragment",
       "product-teaser",
-      "product-recommendations"
+      "product-recommendations",
+      "featured-cars",
+      "hero-carousel",
+      "image-grid",
+      "promo-video"
     ]
   },
   {
