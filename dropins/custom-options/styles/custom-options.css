@@ -1,0 +1,172 @@
+/*
+|--------------------------------------------------------------------------
+| Custom Options Styles
+|--------------------------------------------------------------------------
+|
+| Uses the storefront dropin design tokens (--color-*, --shape-*,
+| --spacing-*) for consistency with ProductOptions, dealer dropin,
+| and other PDP components.
+|
+*/
+
+/* ── Container ────────────────────────────────────────────────────── */
+
+.custom-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-small, 12px);
+  padding: var(--spacing-small, 12px) 0;
+}
+
+.custom-options__heading {
+  font: var(--type-body-1-strong-font, 600 14px/1.4 sans-serif);
+  color: var(--color-neutral-900, #1a1a1a);
+  margin: 0 0 var(--spacing-xxsmall, 4px);
+}
+
+/* ── Field Group ──────────────────────────────────────────────────── */
+
+.custom-options__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxsmall, 4px);
+}
+
+.custom-options__field-group--error .custom-options__input {
+  border-color: var(--color-alert-800, #c00);
+}
+
+/* ── Labels ───────────────────────────────────────────────────────── */
+
+.custom-options__label {
+  font: var(--type-body-2-default-font, 400 13px/1.4 sans-serif);
+  color: var(--color-neutral-800, #333);
+}
+
+.custom-options__required {
+  color: var(--color-alert-800, #c00);
+}
+
+/* ── Input Controls ───────────────────────────────────────────────── */
+
+.custom-options__input {
+  width: 100%;
+  padding: var(--spacing-xsmall, 8px) var(--spacing-small, 12px);
+  font: var(--type-body-2-default-font, 400 13px/1.4 sans-serif);
+  color: var(--color-neutral-900, #1a1a1a);
+  background-color: var(--color-neutral-50, #fff);
+  border: 1px solid var(--color-neutral-400, #ccc);
+  border-radius: var(--shape-border-radius-1, 4px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.custom-options__input:focus {
+  outline: none;
+  border-color: var(--color-brand-500, #1473e6);
+  box-shadow: 0 0 0 2px var(--color-brand-200, rgba(20, 115, 230, 0.2));
+}
+
+.custom-options__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Textarea */
+.custom-options__input--textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Select */
+.custom-options__input--select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23333' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* File */
+.custom-options__file-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxsmall, 4px);
+}
+
+.custom-options__input--file {
+  padding: var(--spacing-xsmall, 8px);
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.custom-options__input--file::file-selector-button {
+  font: var(--type-body-2-strong-font, 600 13px/1.4 sans-serif);
+  color: var(--color-brand-700, #0d66d0);
+  background: var(--color-brand-100, #e5f0fd);
+  border: 1px solid var(--color-brand-300, #b3d4fc);
+  border-radius: var(--shape-border-radius-1, 4px);
+  padding: var(--spacing-xxsmall, 4px) var(--spacing-small, 12px);
+  cursor: pointer;
+  margin-right: var(--spacing-xsmall, 8px);
+  transition: background-color 0.2s ease;
+}
+
+.custom-options__input--file::file-selector-button:hover {
+  background: var(--color-brand-200, #cce0f9);
+}
+
+.custom-options__help {
+  font: var(--type-body-3-default-font, 400 11px/1.4 sans-serif);
+  color: var(--color-neutral-600, #666);
+  font-style: italic;
+}
+
+/* ── Fieldsets (Radio/Checkbox) ───────────────────────────────────── */
+
+.custom-options__fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxsmall, 4px);
+}
+
+.custom-options__radio-item,
+.custom-options__checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xsmall, 8px);
+  cursor: pointer;
+}
+
+.custom-options__radio-item label,
+.custom-options__checkbox-item label {
+  font: var(--type-body-2-default-font, 400 13px/1.4 sans-serif);
+  color: var(--color-neutral-800, #333);
+  cursor: pointer;
+}
+
+.custom-options__radio-item input,
+.custom-options__checkbox-item input {
+  accent-color: var(--color-brand-500, #1473e6);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ── Errors ───────────────────────────────────────────────────────── */
+
+.custom-options__error {
+  font: var(--type-body-3-default-font, 400 11px/1.4 sans-serif);
+  color: var(--color-alert-800, #c00);
+  min-height: 0;
+  overflow: hidden;
+  transition: min-height 0.2s ease;
+}
+
+.custom-options__error--visible {
+  min-height: 16px;
+}

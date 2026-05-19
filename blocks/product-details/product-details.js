@@ -15,10 +15,8 @@ import { WishlistToggle } from '@dropins/storefront-wishlist/containers/Wishlist
 import { WishlistAlert } from '@dropins/storefront-wishlist/containers/WishlistAlert.js';
 
 // Custom Dropins (Dealer)
-import { getSelectedDealer } from '../../dropins/dealer/context/dealer-context.js';
-import { createDealerCTA } from '../../dropins/dealer/components/dealer-cta.js';
-import { createDealerDrawer } from '../../dropins/dealer/components/dealer-drawer.js';
-import { loadCSS } from '../../scripts/aem.js';
+
+// Custom Dropins (Customizable Options)
 
 // Containers
 import ProductHeader from '@dropins/storefront-pdp/containers/ProductHeader.js';
@@ -30,6 +28,19 @@ import ProductDescription from '@dropins/storefront-pdp/containers/ProductDescri
 import ProductAttributes from '@dropins/storefront-pdp/containers/ProductAttributes.js';
 import ProductGallery from '@dropins/storefront-pdp/containers/ProductGallery.js';
 import ProductGiftCardOptions from '@dropins/storefront-pdp/containers/ProductGiftCardOptions.js';
+import {
+  fetchInputOptions,
+  storeDefinitions,
+  getEnteredOptions,
+  validateOptions,
+  hasCustomOptions,
+  renderCustomOptions,
+  showFieldErrors,
+} from '../../dropins/custom-options/index.js';
+import { loadCSS } from '../../scripts/aem.js';
+import { createDealerDrawer } from '../../dropins/dealer/components/dealer-drawer.js';
+import { createDealerCTA } from '../../dropins/dealer/components/dealer-cta.js';
+import { getSelectedDealer } from '../../dropins/dealer/context/dealer-context.js';
 
 // Libs
 import {
@@ -84,6 +95,9 @@ export default async function decorate(block) {
   // Load dealer dropin CSS (previously loaded by pdp-dealer block)
   loadCSS('/dropins/dealer/styles/dealer.css');
 
+  // Load custom options CSS
+  loadCSS('/dropins/custom-options/styles/custom-options.css');
+
   // Read itemUid from URL
   const urlParams = new URLSearchParams(window.location.search);
   const itemUidFromUrl = urlParams.get('itemUid');
@@ -106,6 +120,7 @@ export default async function decorate(block) {
         <div class="product-details__gift-card-options"></div>
         <div class="product-details__configuration">
           <div class="product-details__options"></div>
+          <div class="product-details__custom-options"></div>
           <div class="product-details__quantity"></div>
           <div class="product-details__buttons">
             <div class="product-details__buttons__dealer-cta"></div>
@@ -126,6 +141,7 @@ export default async function decorate(block) {
   const $galleryMobile = fragment.querySelector('.product-details__right-column .product-details__gallery');
   const $shortDescription = fragment.querySelector('.product-details__short-description');
   const $options = fragment.querySelector('.product-details__options');
+  const $customOptions = fragment.querySelector('.product-details__custom-options');
   const $quantity = fragment.querySelector('.product-details__quantity');
   const $giftCardOptions = fragment.querySelector('.product-details__gift-card-options');
   const $dealerCta = fragment.querySelector('.product-details__buttons__dealer-cta');
@@ -259,6 +275,13 @@ export default async function decorate(block) {
     inlineAlert?.remove();
   });
 
+  // Fetch and render customizable options (inputOptions from Catalog Service)
+  const inputOptions = await fetchInputOptions(product?.sku);
+  if (inputOptions && inputOptions.length > 0) {
+    storeDefinitions(skuScope, inputOptions);
+    renderCustomOptions($customOptions, inputOptions, skuScope);
+  }
+
   // Configuration – Button - Add to Cart
   const addToCart = await UI.render(Button, {
     children: labels.Global?.AddProductToCart,
@@ -287,6 +310,29 @@ export default async function decorate(block) {
         return;
       }
 
+      // Validate custom options before allowing add to cart
+      if (hasCustomOptions(skuScope)) {
+        const { valid: customValid, errors: customErrors } = validateOptions(skuScope);
+        if (!customValid) {
+          showFieldErrors(customErrors);
+
+          inlineAlert?.remove();
+          inlineAlert = await UI.render(InLineAlert, {
+            heading: 'Required Options',
+            description: 'Please fill in all required product options.',
+            icon: h(Icon, { source: 'Warning' }),
+            'aria-live': 'assertive',
+            role: 'alert',
+            onDismiss: () => {
+              inlineAlert.remove();
+            },
+          })($alert);
+
+          $alert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+
       const buttonActionText = isUpdateMode
         ? labels.Global?.UpdatingInCart
         : labels.Global?.AddingToCart;
@@ -305,13 +351,27 @@ export default async function decorate(block) {
         if (valid) {
           const itemPayload = { ...values };
 
+          // Merge customizable option values into enteredOptions
+          if (hasCustomOptions(skuScope)) {
+            const customEnteredOptions = getEnteredOptions(skuScope);
+            if (customEnteredOptions.length > 0) {
+              itemPayload.enteredOptions = [
+                ...(itemPayload.enteredOptions || []),
+                ...customEnteredOptions,
+              ];
+            }
+          }
+
           if (isUpdateMode) {
             // --- Update existing item ---
             const { updateProductsFromCartWithDealer } = await import(
               '../../dropins/dealer/integrations/cart-service.js'
             );
 
-            await updateProductsFromCartWithDealer([{ ...itemPayload, uid: itemUidFromUrl }], skuScope);
+            await updateProductsFromCartWithDealer(
+              [{ ...itemPayload, uid: itemUidFromUrl }],
+              skuScope,
+            );
 
             // --- START REDIRECT ON UPDATE ---
             const updatedSku = values?.sku;
